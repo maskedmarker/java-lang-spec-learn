@@ -34,6 +34,17 @@ public class OptionalTest {
         System.out.println("result = " + result);
     }
 
+    /**
+     * 可以讲flatMap和map串起来使用
+     *
+     */
+    @Test
+    public void testMapAll() {
+        Optional<User> user = Optional.of(new User());
+        String city = user.flatMap(u -> Optional.of(u).map(User::getAddress).map(Address::getCity)).orElse(Address.Default);
+        System.out.println("city = " + city);
+    }
+
 
 
     class User {
@@ -45,6 +56,8 @@ public class OptionalTest {
     }
 
     class Address {
+        public static final String Default = "beijing";
+
         private String city;
 
         public String getCity() {
